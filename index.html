@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NileGo SuperApp – Juba’s Mobility, Delivery, and Payments</title>
+  <meta name="description" content="NileGo – South Sudan’s first SuperApp for safe rides, reliable deliveries, and digital wallet payments. Designed for low-bandwidth and offline-ready experiences." />
+  <meta name="theme-color" content="#0b5" />
+  <link rel="preload" href="assets/css/styles.css" as="style" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="NileGo Home">
+        <img src="assets/img/logo.svg" alt="NileGo logo" width="32" height="32" />
+        <span>NileGo</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">☰</button>
+      <nav id="site-nav" class="site-nav" role="navigation">
+        <a href="#ride">Go Ride</a>
+        <a href="#send">Go Send</a>
+        <a href="#pay">Go Pay</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#tracking">Tracking</a>
+        <a href="#wallet">Wallet</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="site-main">
+    <section class="hero" aria-label="Intro">
+      <div class="container grid-2">
+        <div>
+          <h1>NileGo: The Pulse of Juba</h1>
+          <p>South Sudan’s first SuperApp integrating safe rides, reliable courier services, and a secure SSP digital wallet. Built for low bandwidth, works great on 3G, and supports offline-ready experiences.</p>
+          <div class="cta-group">
+            <a class="btn primary" href="#pricing">Book a Ride</a>
+            <a class="btn" href="#tracking">Track a Package</a>
+          </div>
+          <p class="meta-note">No backend required for this demo site. All components run fully client-side; connect to your APIs when available.</p>
+        </div>
+        <div class="hero-card" role="img" aria-label="Illustration of mobility and delivery in Juba">
+          <svg viewBox="0 0 320 220" width="100%" height="100%" aria-hidden="true">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+                <stop stop-color="#00b36b" offset="0"/>
+                <stop stop-color="#007a4a" offset="1"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="320" height="220" fill="url(#g)" rx="14"/>
+            <g fill="#fff" opacity="0.9">
+              <circle cx="60" cy="60" r="18"/>
+              <rect x="120" y="48" width="64" height="24" rx="6"/>
+              <circle cx="250" cy="140" r="22"/>
+              <rect x="40" y="140" width="80" height="28" rx="8"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="ride" class="section">
+      <div class="container">
+        <h2>Go Ride</h2>
+        <p>Formalizing Juba’s Boda-Boda culture with transparent, upfront pricing and safety-first service.</p>
+        <div class="vehicle-selector" role="group" aria-label="Select vehicle type">
+          <button class="vehicle-card" data-vehicle="boda" aria-pressed="false">
+            <div class="vehicle-icon" aria-hidden="true">🏍️</div>
+            <h3>Go Boda</h3>
+            <p>Motorcycle taxi for quick, affordable trips.</p>
+            <p class="rate">50–80 SSP/km</p>
+          </button>
+          <button class="vehicle-card" data-vehicle="sedan" aria-pressed="false">
+            <div class="vehicle-icon" aria-hidden="true">🚗</div>
+            <h3>Go Sedan</h3>
+            <p>Comfort for 2–4 passengers.</p>
+            <p class="rate">120–150 SSP/km</p>
+          </button>
+          <button class="vehicle-card" data-vehicle="xl" aria-pressed="false">
+            <div class="vehicle-icon" aria-hidden="true">🚐</div>
+            <h3>Go XL</h3>
+            <p>Groups of 5–7 passengers.</p>
+            <p class="rate">180–220 SSP/km</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section alt">
+      <div class="container">
+        <h2>Dynamic Pricing Calculator</h2>
+        <p>Client-side calculator using vehicle distance rates, optional base fare, and transparent multipliers you control. Connect to your real pricing API when ready.</p>
+        <form id="pricing-form" class="card" novalidate>
+          <div class="grid-3">
+            <label>
+              <span>Selected Vehicle</span>
+              <select id="vehicle" required aria-describedby="vehicleHelp">
+                <option value="" selected disabled>Choose</option>
+                <option value="boda">Go Boda (50–80 SSP/km)</option>
+                <option value="sedan">Go Sedan (120–150 SSP/km)</option>
+                <option value="xl">Go XL (180–220 SSP/km)</option>
+              </select>
+              <small id="vehicleHelp">Rates are ranges; final rate is adjusted by your inputs below.</small>
+            </label>
+            <label>
+              <span>Distance (km)</span>
+              <input id="distance" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g., 6.5" required />
+            </label>
+            <label>
+              <span>Base fare (SSP, optional)</span>
+              <input id="baseFare" type="number" min="0" step="1" inputmode="numeric" placeholder="0" />
+            </label>
+          </div>
+
+          <div class="grid-3">
+            <label>
+              <span>Fuel adjustment (%)</span>
+              <input id="fuelPct" type="number" step="1" inputmode="numeric" value="0" />
+            </label>
+            <label>
+              <span>Custom per‑km rate within range (optional)</span>
+              <input id="customRate" type="number" step="1" inputmode="numeric" placeholder="Leave blank to auto‑select" />
+              <small>Set a specific per‑km rate in SSP if you have a policy value; otherwise the midpoint is used.</small>
+            </label>
+            <label>
+              <span>Surge multiplier</span>
+              <input id="surge" type="number" min="1" step="0.05" value="1" inputmode="decimal" />
+              <small>Enter your own multiplier for peak hours (e.g., 1.25). No default surge assumed.</small>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn primary">Calculate</button>
+            <button type="reset" class="btn">Reset</button>
+          </div>
+
+          <output id="fare-output" aria-live="polite" class="fare-output" hidden>
+            <h3>Estimated Fare (SSP)</h3>
+            <div class="fare-grid">
+              <div>
+                <span>Base fare</span>
+                <strong id="out-base">—</strong>
+              </div>
+              <div>
+                <span>Distance × rate</span>
+                <strong id="out-distance">—</strong>
+              </div>
+              <div>
+                <span>Fuel adjustment</span>
+                <strong id="out-fuel">—</strong>
+              </div>
+              <div>
+                <span>Subtotal</span>
+                <strong id="out-subtotal">—</strong>
+              </div>
+              <div>
+                <span>Surge multiplier</span>
+                <strong id="out-surge">—</strong>
+              </div>
+              <div>
+                <span>Total</span>
+                <strong id="out-total" class="total">—</strong>
+              </div>
+            </div>
+            <p class="disclaimer">This client‑side calculator shows transparent math using your inputs and published per‑km ranges. Connect a backend for live policies and taxes.</p>
+          </output>
+        </form>
+      </div>
+    </section>
+
+    <section id="send" class="section">
+      <div class="container">
+        <h2>Go Send</h2>
+        <p>Reliable courier services with real‑time tracking when connected to your logistics API. The visualization below renders any valid status feed you supply.</p>
+        <div class="card">
+          <div class="grid-2 stack">
+            <div>
+              <h3>Tracking Visualization</h3>
+              <ol class="status-timeline" aria-live="polite">
+                <li data-status="PICKUP_SCHEDULED">Pickup Scheduled</li>
+                <li data-status="EN_ROUTE_TO_HUB">En Route to Hub</li>
+                <li data-status="OUT_FOR_DELIVERY">Out for Delivery</li>
+                <li data-status="DELIVERED">Delivered</li>
+              </ol>
+            </div>
+            <form id="tracking-form" class="tracking-form" aria-label="Provide tracking data">
+              <label>
+                <span>Tracking code (for your system)</span>
+                <input id="trackingCode" type="text" placeholder="Enter code to query your API" />
+              </label>
+              <label>
+                <span>Paste JSON status feed (optional)</span>
+                <textarea id="trackingJson" rows="6" placeholder='{"status":"OUT_FOR_DELIVERY","etaMinutes":18,"checkpoints":["Konyo Konyo Market","Customs Rd"]}'></textarea>
+                <small>When connected, ignore this field and load data from your endpoint.</small>
+              </label>
+              <div class="actions">
+                <button type="button" id="renderTracking" class="btn">Render</button>
+                <button type="button" id="clearTracking" class="btn">Clear</button>
+              </div>
+              <div id="trackingMeta" class="tracking-meta" aria-live="polite"></div>
+            </form>
+          </div>
+          <div id="mapCanvas" class="map-canvas" role="img" aria-label="Map placeholder for courier position visualization"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pay" class="section alt">
+      <div class="container">
+        <h2>Go Pay</h2>
+        <p>SSP‑denominated digital wallet UI with top‑up, withdraw, and P2P transfer surfaces. Integrate with mGurush and MTN MoMo when backend APIs are available.</p>
+        <div class="card grid-3 stack">
+          <div class="wallet-balance">
+            <div class="balance-label">Balance (SSP)</div>
+            <div class="balance-value" id="walletBalance" data-initial="0">0</div>
+          </div>
+          <form id="topupForm" class="wallet-form" aria-label="Top up wallet" novalidate>
+            <h3>Top‑Up</h3>
+            <label>
+              <span>Amount (SSP)</span>
+              <input type="number" id="topupAmount" min="0" step="1" inputmode="numeric" placeholder="e.g., 5000" />
+            </label>
+            <button class="btn" type="submit">Add</button>
+          </form>
+          <form id="transferForm" class="wallet-form" aria-label="P2P transfer" novalidate>
+            <h3>Send Money</h3>
+            <label>
+              <span>Recipient phone</span>
+              <input type="tel" id="recipientPhone" pattern="[0-9+\- ]{7,}" placeholder="e.g., +211 9XX XXX XXX" />
+            </label>
+            <label>
+              <span>Amount (SSP)</span>
+              <input type="number" id="transferAmount" min="0" step="1" inputmode="numeric" />
+            </label>
+            <button class="btn" type="submit">Send</button>
+            <small>Client‑side only. Replace with secure, authenticated API calls in production.</small>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="wallet" class="section">
+      <div class="container">
+        <h2>Security & Offline‑Ready</h2>
+        <ul class="features">
+          <li>Offline‑first PWA shell with service worker caching static assets.</li>
+          <li>Low‑bandwidth CSS/JS bundle sizes; no external frameworks.</li>
+          <li>Progressive enhancement: works without JS for basic content.</li>
+          <li>Accessible components with ARIA roles and keyboard support.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> NileGo. All rights owned by the recipient of this code. No attribution required.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js" defer></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').catch(()=>{}));
+    }
+  </script>
+</body>
+</html>
